@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline Farmer · Marcelo Figueiredo · Cockpit Expansion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@75..100,500;75..100,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens-relatorios-v4.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0 36px; }
+    .chart-card { background: var(--surface-glass-soft); border: 1px solid var(--line); border-radius: var(--radius-table); padding: 18px; backdrop-filter: blur(var(--blur)); }
+    .chart-card h3 { margin: 0 0 6px; font-size: 1.05rem; font-stretch: 85%; }
+    .chart-card p { margin: 0 0 14px; color: var(--text-muted); font-size: 0.88rem; }
+    .chart-wrap { position: relative; height: 280px; }
+    .timeline { display: grid; gap: 14px; margin: 18px 0 32px; }
+    .tl-item { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 18px; background: var(--surface-glass-soft); border: 1px solid var(--line); border-radius: 16px; }
+    .tl-item strong { display: block; color: var(--accent-gold); font-size: 0.92rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tl-item h3 { margin: 0 0 6px; font-size: 1.15rem; font-stretch: 85%; }
+    .tl-item p { margin: 0; color: var(--text-muted); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fact-box { background: var(--surface-glass); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+    .fact-box h3 { margin: 0 0 10px; font-stretch: 85%; }
+    .fact-box ul { margin: 0; padding-left: 1.1rem; color: var(--text-muted); }
+    .fact-box li { margin-bottom: 8px; }
+    .fact-box li strong { color: #fff; }
+    .tag.warn { background: rgba(255,209,102,0.18); color: var(--care); }
+    .tag.ok { background: rgba(99,212,113,0.16); color: var(--safe); }
+    .tag.bad { background: rgba(255,138,128,0.18); color: var(--danger); }
+    .note { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
+    @media (max-width: 920px) {
+      .charts, .two-col { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">
+        <img src="./assets/v4-company-logo-branca-oficial.svg" alt="V4 Company">
+      </span>
+      Pipeline Farmer · Marcelo
+    </div>
+    <nav class="nav-pills">
+      <a href="#geral">Geral</a>
+      <a href="#tempo">Tempo</a>
+      <a href="#ee">Estruturação</a>
+      <a href="#triade">Tríade</a>
+      <a href="#acoes">Ações</a>
+    </nav>
+  </header>
+
+  <main class="report-shell">
+    <section class="hero" id="geral">
+      <div class="hero-card hero-watermark" data-watermark="V4">
+        <div class="eyebrow">Cockpit Expansion · Farmer Marcelo Figueiredo · Corte 30/07/2026</div>
+        <h1>15% de conversão em 190 negociações: julho fechou mais, e também dropou mais.</h1>
+        <p>Recorte: todos os cards do Cockpit Expansion com farmer <strong>Marcelo Figueiredo</strong> (190 de 191 da org). Fonte: Analytics + Pipeline Cockpit. Receita = onetime + booking (sem multiplier). Base do CRM Expansion começa de forma consistente em <strong>jun/2026</strong>.</p>
+      </div>
+
+      <aside class="verdict glass">
+        <div>
+          <div class="eyebrow">Veredito executivo</div>
+          <strong>15%</strong>
+          <span>Taxa de conversão (29 finalizados / 190). Win rate entre decisões fechadas: 48% (29 wins vs 31 drops). Concentração: Sameach SDR IA sozinha responde por ~84% do realizado (R$ 432k de R$ 511k).</span>
+        </div>
+        <div class="pill">Status: volume sobe · qualidade do funil EE em risco</div>
+      </aside>
+    </section>
+
+    <div class="cards">
+      <div class="metric">
+        <div class="metric-label">Cards totais</div>
+        <div class="metric-number">190</div>
+        <small>Farmer Marcelo · 1 card Sara fora</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Monetizados</div>
+        <div class="metric-number safe">29</div>
+        <small>R$ 511.425 realizados</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Em negociação</div>
+        <div class="metric-number">130</div>
+        <small>Pipeline ativo R$ 480.269</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Drops</div>
+        <div class="metric-number danger">31</div>
+        <small>16% da base · 23 só em julho</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Ticket médio</div>
+        <div class="metric-number">R$ 17,6k</div>
+        <small>Analytics Cockpit · 29 wins</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Win rate</div>
+        <div class="metric-number care">48%</div>
+        <small>Wins / (wins + drops)</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Late stage</div>
+        <div class="metric-number">46</div>
+        <small>Follow + proposta + reunião · R$ 283k</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">SLA estourado</div>
+        <div class="metric-number danger">81</div>
+        <small>Alertas org-wide no dashboard</small>
+      </div>
+    </div>
+
+    <section class="callout">
+      <div class="eyebrow">Mensagem para gerentes</div>
+      <h2>O problema de julho não é “falta de fechamento”. É funil com mais decisão e mais perda, especialmente em SABER / Estruturação.</h2>
+      <p>Junho: 6 wins e 8 drops. Julho: 23 wins e 23 drops. O volume de decisão dobrou, mas o win rate entre decisões ficou perto de 50%. Em Estruturação Comercial/Estratégica: 9 cards, <strong>0 win direto</strong>, 4 drops e R$ 115k de valor dropado vs R$ 42k ainda vivos em late stage.</p>
+    </section>
+
+    <section id="tempo">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Evolução no tempo</div>
+          <h2>Junho abriu a base. Julho acelerou decisão (wins e drops).</h2>
+        </div>
+        <p>Cards criados: 146 em jun · 44 em jul. O CRM Expansion foi povoado em massa em junho; o comportamento comercial real aparece na comparação jun×jul.</p>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h3>Wins × Drops por mês</h3>
+          <p>Volume de decisão fechada (finalizado vs drop).</p>
+          <div class="chart-wrap"><canvas id="chartWinsDrops"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Receita realizada por mês</h3>
+          <p>Onetime + booking. Julho puxado por Sameach (R$ 432k).</p>
+          <div class="chart-wrap"><canvas id="chartReceita"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Funil atual por etapa</h3>
+          <p>Onde estão as 190 negociações agora.</p>
+          <div class="chart-wrap"><canvas id="chartEtapa"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Mix por step (Saber / Ter / Executar)</h3>
+          <p>Contagem de cards. Conversão: Saber 7% · Ter 23% · Executar 13%.</p>
+          <div class="chart-wrap"><canvas id="chartStep"></canvas></div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div><strong>Jun/2026</strong></div>
+          <div>
+            <h3>Abertura da base no Cockpit Expansion</h3>
+            <p>146 cards criados. 6 monetizados (R$ 29.315) · 8 drops. Ticket médio dos wins: ~R$ 4,9k. Perfil: TER pontual (SDR IA, vídeo, régua) e alguns EXECUTAR de escopo.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div><strong>Jul/2026</strong></div>
+          <div>
+            <h3>Mês de alta decisão e alta perda</h3>
+            <p>44 cards novos · 23 wins (R$ 482.110 analitics) · 23 drops. Drops de julho: 12 Executar, 6 Ter, 4 Saber. Billions concentrou 18 dos 23 drops. Sameach distorce o ticket médio do mês.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div><strong>Agora</strong></div>
+          <div>
+            <h3>130 ativos · R$ 480k de pipeline</h3>
+            <p>53 em Account Planning (muitos acima do SLA de 14 dias) · 33 em Follow-up (R$ 214k) · 6 em Apresentação de proposta (R$ 66k). Gargalo operacional: diagnóstico e planning travados com SLA estourado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Jun/2026</th>
+              <th>Jul/2026</th>
+              <th>Leitura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cards criados</td>
+              <td>146</td>
+              <td>44</td>
+              <td class="muted">Junho = carga inicial do CRM; julho = ritmo operacional</td>
+            </tr>
+            <tr>
+              <td>Monetizados</td>
+              <td>6</td>
+              <td class="delta-up">23</td>
+              <td class="muted">Volume de win sobe forte</td>
+            </tr>
+            <tr>
+              <td>Drops</td>
+              <td>8</td>
+              <td class="delta-down">23</td>
+              <td class="muted">Mesmo salto no lado da perda</td>
+            </tr>
+            <tr>
+              <td>Receita realizada</td>
+              <td>R$ 29.315</td>
+              <td class="delta-up">R$ 482.110</td>
+              <td class="muted">~90% concentrado em Sameach booking</td>
+            </tr>
+            <tr>
+              <td>Ticket médio (wins)</td>
+              <td>R$ 4.886</td>
+              <td>R$ 20.961</td>
+              <td class="muted">Sem Sameach, julho cai para ~R$ 4,5k nos 10 wins com valor</td>
+            </tr>
+            <tr>
+              <td>Win rate (wins÷decisões)</td>
+              <td>43%</td>
+              <td>50%</td>
+              <td class="muted">Melhora marginal; ainda coin flip</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="squads">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Por gerência</div>
+          <h2>Billions converte mais. Invictus tem volume e baixa conversão.</h2>
+        </div>
+        <p>Leitura para coordenadores: o mesmo farmer, funis diferentes por squad.</p>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Gerência</th>
+              <th>Cards</th>
+              <th>Wins</th>
+              <th>Drops</th>
+              <th>Conv.</th>
+              <th>Receita win</th>
+              <th>Leitura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Billions</td>
+              <td>96</td>
+              <td>21</td>
+              <td>25</td>
+              <td>21,9%</td>
+              <td>R$ 489.730</td>
+              <td class="muted">Mais wins e mais drops; receita concentrada</td>
+            </tr>
+            <tr>
+              <td>Invictus</td>
+              <td>87</td>
+              <td>8</td>
+              <td>6</td>
+              <td class="delta-down">9,2%</td>
+              <td>R$ 21.695</td>
+              <td class="muted">Muito card em planning/diagnóstico parado</td>
+            </tr>
+            <tr>
+              <td>Exclusive</td>
+              <td>6</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0%</td>
+              <td>R$ 0</td>
+              <td class="muted">Pipeline novo, ainda sem decisão</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ee">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Estruturação Comercial / Estratégica</div>
+          <h2>9 negociações de EE: zero win direto, R$ 115k dropados, R$ 42k vivos.</h2>
+        </div>
+        <p>Recorte por produto contendo “Estruturação”. É o produto SABER que mais exige a tríade especialista + consultor + farmer.</p>
+      </div>
+
+      <div class="cards">
+        <div class="metric">
+          <div class="metric-label">Cards EE</div>
+          <div class="metric-number">9</div>
+          <small>Comercial + Estratégica</small>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Wins EE</div>
+          <div class="metric-number danger">0</div>
+          <small>Nenhum finalizado como EE</small>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Drops EE</div>
+          <div class="metric-number danger">4</div>
+          <small>Valor dropado R$ 115k</small>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Ativos EE</div>
+          <div class="metric-number care">5</div>
+          <small>Pipeline vivo R$ 42k</small>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h3>Status das EE</h3>
+          <p>Distribuição atual dos 9 cards.</p>
+          <div class="chart-wrap"><canvas id="chartEE"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Saber completo (15 cards)</h3>
+          <p>Inclui EE + outros SABER. 1 win (Centro Visão treinamento R$ 5k) · 5 drops.</p>
+          <div class="chart-wrap"><canvas id="chartSaber"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Produto</th>
+              <th>Etapa</th>
+              <th>Valor</th>
+              <th>Leitura / causa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TS Teck</td>
+              <td>Estruturação Comercial</td>
+              <td><span class="tag warn">Apresentação proposta</span></td>
+              <td>R$ 32.000</td>
+              <td class="muted">Maior EE viva. Precisa tríade na mesa de preço.</td>
+            </tr>
+            <tr>
+              <td>Branquinho &amp; Santana</td>
+              <td>Estruturação Comercial</td>
+              <td><span class="tag warn">Follow-up</span></td>
+              <td>R$ 10.000</td>
+              <td class="muted">Card vivo. Houve drop paralelo de outra EE (R$ 18k) em 28/07.</td>
+            </tr>
+            <tr>
+              <td>SINQ Atelier</td>
+              <td>EE / Sales Enablement</td>
+              <td><span class="tag warn">Follow-up</span></td>
+              <td>R$ 0</td>
+              <td class="muted">Passou por apresentação em 24/07. Confiança + próximo passo.</td>
+            </tr>
+            <tr>
+              <td>Alugtec</td>
+              <td>EE para venda da empresa</td>
+              <td><span class="tag bad">DROP</span></td>
+              <td>R$ 80.000</td>
+              <td class="muted">Maior perda EE. Timing/escopo de M&amp;A ≠ playbook padrão.</td>
+            </tr>
+            <tr>
+              <td>Branquinho &amp; Santana</td>
+              <td>Estruturação Comercial</td>
+              <td><span class="tag bad">DROP</span></td>
+              <td>R$ 18.000</td>
+              <td class="muted">Drop em 28/07 após apresentação. Objeção de confiança/escopo.</td>
+            </tr>
+            <tr>
+              <td>USO Digital</td>
+              <td>Estruturação Comercial</td>
+              <td><span class="tag bad">DROP</span></td>
+              <td>R$ 17.000</td>
+              <td class="muted">Drop cedo (jun). Dor comercial existe; não virou confiança.</td>
+            </tr>
+            <tr>
+              <td>Couselo</td>
+              <td>Estruturação comercial</td>
+              <td><span class="tag bad">DROP</span></td>
+              <td>R$ 0</td>
+              <td class="muted">Chegou em follow e caiu em 28/07. Gap de transição pós-diagnóstico.</td>
+            </tr>
+            <tr>
+              <td>Pernambuco Química</td>
+              <td>Estruturação Comercial</td>
+              <td><span class="tag">Diagnóstico</span></td>
+              <td>R$ 0</td>
+              <td class="muted">Oscilando no funil desde jun. Risco de SLA eterno.</td>
+            </tr>
+            <tr>
+              <td>The Way Concierge</td>
+              <td>Estruturação Comercial</td>
+              <td><span class="tag">Account Planning</span></td>
+              <td>R$ 0</td>
+              <td class="muted">Ainda no início. Não entrou na mesa comercial.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="triade">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">O que funcionava · o que mudou</div>
+          <h2>A tríade especialista + consultor + farmer quebrava a fricção de confiança antes do preço.</h2>
+        </div>
+        <p>Hipótese validada pelos cases de pitch EE→EXECUTAR e pela queda recente em EE quando o papel do consultor enfraqueceu.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="fact-box">
+          <h3>O que funcionava</h3>
+          <ul>
+            <li><strong>Especialista</strong> (ex.: Aline / Denis / estrategista): desenvolvia e apresentava o projeto de Estruturação. Autoridade técnica.</li>
+            <li><strong>Consultor</strong> (Rafaela, Juan, Eder…): entrava para conectar a fala do especialista à confiança do cliente. Quebrava objeção de “será que a V4 entrega isso?”.</li>
+            <li><strong>Farmer (Marcelo)</strong>: entrava depois, na conversa de preço, prazo e cadência. Monetizava sem carregar sozinho a confiança do diagnóstico.</li>
+            <li><strong>Conversa de Transição</strong>: cliente verbaliza a dor com as próprias palavras antes da proposta. Sem isso, preço vira atrito.</li>
+          </ul>
+        </div>
+        <div class="fact-box">
+          <h3>O que mudou (últimos 2–3 meses)</h3>
+          <ul>
+            <li><strong>Tríade enfraquecida</strong>: menos presença sistemática do consultor como ponte de confiança.</li>
+            <li><strong>Farmer mais exposto cedo</strong>: preço e confiança misturados na mesma mesa.</li>
+            <li><strong>Sinal nos dados</strong>: EE com 0 wins · 4 drops · R$ 115k perdidos · late stage fino (R$ 42k).</li>
+            <li><strong>Julho</strong>: 4 drops Saber no mês, coincidindo com a mudança de desenho de atuação.</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="callout" style="margin-top:22px">
+        <div class="eyebrow">Causa-raiz proposta (para validar com gerentes)</div>
+        <h2>Em EE, o drop não nasce no preço. Nasce no gap de confiança entre o diagnóstico e o farmer.</h2>
+        <p>Quando o consultor some, o cliente ouve um plano técnico forte e depois um fechamento comercial sem o “tradutor” de confiança. Resultado: follow eterno ou drop pós-apresentação (padrão Branquinho, Couselo, SINQ em risco).</p>
+      </section>
+    </section>
+
+    <section id="fatos">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Fatos · causas · ações</div>
+          <h2>Placar para alinhar gerentes sem narrativa solta.</h2>
+        </div>
+        <p>Cada linha liga um fato do Cockpit a uma causa operacional e a uma ação pedida.</p>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Fato (Cockpit)</th>
+              <th>Causa provável</th>
+              <th>Ação para gerentes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Conv. geral 15% · win rate 48%</td>
+              <td>Funil gera muita decisão sem critério de entrada/saída</td>
+              <td>Definir kill criteria em follow &gt;30d e planning &gt;SLA</td>
+            </tr>
+            <tr>
+              <td>Jul: 23 wins e 23 drops</td>
+              <td>Aceleração sem filtro de qualidade da oportunidade</td>
+              <td>Review semanal de drops com AM/coord (motivo real)</td>
+            </tr>
+            <tr>
+              <td>EE: 0 wins / 4 drops / R$ 115k</td>
+              <td>Tríade enfraquecida · confiança não bridgeada</td>
+              <td>Reativar consultor em toda EE antes da mesa de preço</td>
+            </tr>
+            <tr>
+              <td>12 de 29 wins com receita R$ 0</td>
+              <td>Cadastro incompleto no card (data hygiene)</td>
+              <td>Bloquear “finalizado” sem onetime/booking preenchido</td>
+            </tr>
+            <tr>
+              <td>84% da receita = Sameach</td>
+              <td>Concentração · base de wins pequenos</td>
+              <td>Meta de wins medianos (ticket R$ 8–20k) além do outlier</td>
+            </tr>
+            <tr>
+              <td>Invictus conv. 9% vs Billions 22%</td>
+              <td>Invictus engessado em AP/diagnóstico com SLA alto</td>
+              <td>Limpar 53 AP: avançar, unificar ou dropar com motivo</td>
+            </tr>
+            <tr>
+              <td>81 alertas de SLA</td>
+              <td>Cards criados e não operados</td>
+              <td>Ritual 2x/semana: top 20 SLA + late stage R$ 283k</td>
+            </tr>
+            <tr>
+              <td>Follow-up = R$ 214k</td>
+              <td>Proposta apresentada sem dono de fechamento claro</td>
+              <td>Todo follow EE/TER &gt;R$ 10k: data + dono + próximo passo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="acoes">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Direcionamento</div>
+          <h2>Três movimentos para os próximos 30 dias.</h2>
+        </div>
+        <p>Objetivo: subir win rate de EE e reduzir drop pós-apresentação, sem frear o volume de julho.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="fact-box">
+          <h3>1. Reativar a tríade em EE</h3>
+          <ul>
+            <li>Especialista apresenta o plano.</li>
+            <li>Consultor (Rafaela / Juan / Eder / equivalente) entra na call de confiança.</li>
+            <li>Farmer só depois, em preço/prazo.</li>
+            <li>Aplicar já em TS Teck, Branquinho vivo e SINQ.</li>
+          </ul>
+        </div>
+        <div class="fact-box">
+          <h3>2. Limpar o funil morto</h3>
+          <ul>
+            <li>Account Planning &gt;42 dias: avançar ou dropar com motivo.</li>
+            <li>Follow &gt;30 dias sem próximo passo: kill ou reabrir com data.</li>
+            <li>Meta: cortar 30% dos SLA alerts em 30 dias.</li>
+          </ul>
+        </div>
+        <div class="fact-box">
+          <h3>3. Qualidade do placar</h3>
+          <ul>
+            <li>Win sem valor = não conta para celebração de meta.</li>
+            <li>Separar relatório “com outlier Sameach” vs “base saudável”.</li>
+            <li>Tracking semanal EE: wins / drops / late stage valor.</li>
+          </ul>
+        </div>
+        <div class="fact-box">
+          <h3>Metas de leitura (sugestão)</h3>
+          <ul>
+            <li>Win rate decisões: de 48% → 60%.</li>
+            <li>EE: 2 wins nos próximos 45 dias (TS Teck + 1).</li>
+            <li>Ticket mediano dos wins (ex-Sameach): &gt; R$ 6k.</li>
+            <li>Invictus conv.: de 9% → 15%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">Fonte: Cockpit Expansion Analytics + Pipeline em 30/07/2026. Farmer: Marcelo Figueiredo. Fórmula de receita Analytics: receitaOnetime + receitaBooking. Cards criados antes de jun/2026 não aparecem de forma consistente neste CRM.</p>
+    </section>
+
+    <section id="metodo">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Método</div>
+          <h2>Como este placar foi montado.</h2>
+        </div>
+        <p>Transparência para o time questionar e atualizar.</p>
+      </div>
+      <div class="fact-box">
+        <ul>
+          <li><strong>Fonte:</strong> MCP Cockpit · <code>cockpit_expansion_analytics_summary</code>, <code>cockpit_expansion_dashboard_query</code>, <code>cockpit_expansion_cards_query</code>.</li>
+          <li><strong>Filtro:</strong> farmer = Marcelo Figueiredo (190 cards).</li>
+          <li><strong>Conversão:</strong> finalizados ÷ total cards (paridade UI Analytics = 15%).</li>
+          <li><strong>Win rate:</strong> finalizados ÷ (finalizados + drops).</li>
+          <li><strong>Ticket médio:</strong> receita Analytics ÷ wins (R$ 17.635).</li>
+          <li><strong>EE:</strong> produto contendo “Estruturação” (Comercial ou Estratégica).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const gold = '#FFD48A';
+    const white = 'rgba(255,255,255,0.85)';
+    const muted = 'rgba(255,255,255,0.55)';
+    const danger = '#FF8A80';
+    const safe = '#63D471';
+    const care = '#FFD166';
+    Chart.defaults.color = muted;
+    Chart.defaults.borderColor = 'rgba(255,255,255,0.12)';
+    Chart.defaults.font.family = '"IBM Plex Sans", sans-serif';
+
+    new Chart(document.getElementById('chartWinsDrops'), {
+      type: 'bar',
+      data: {
+        labels: ['Jun/2026', 'Jul/2026'],
+        datasets: [
+          { label: 'Wins', data: [6, 23], backgroundColor: safe },
+          { label: 'Drops', data: [8, 23], backgroundColor: danger }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: white } } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 5 } } }
+      }
+    });
+
+    new Chart(document.getElementById('chartReceita'), {
+      type: 'line',
+      data: {
+        labels: ['Jun/2026', 'Jul/2026'],
+        datasets: [{
+          label: 'Receita realizada (R$)',
+          data: [29315, 482110],
+          borderColor: gold,
+          backgroundColor: 'rgba(255,212,138,0.18)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 5
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: white } } },
+        scales: {
+          y: {
+            ticks: {
+              callback: v => 'R$ ' + (v >= 1000 ? (v/1000).toFixed(0) + 'k' : v)
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('chartEtapa'), {
+      type: 'bar',
+      data: {
+        labels: ['AP', 'Follow', 'Drop', 'Win', 'Diagnóstico', 'POC', 'Apresentação', 'Reunião', 'Prop.'],
+        datasets: [{
+          label: 'Cards',
+          data: [53, 33, 31, 29, 24, 7, 6, 5, 2],
+          backgroundColor: [
+            'rgba(255,255,255,0.35)', care, danger, safe,
+            'rgba(255,212,138,0.55)', 'rgba(255,255,255,0.25)',
+            gold, 'rgba(255,255,255,0.2)', 'rgba(255,255,255,0.15)'
+          ]
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    new Chart(document.getElementById('chartStep'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Executar 120', 'Ter 53', 'Saber 15', 's/ step 2'],
+        datasets: [{
+          data: [120, 53, 15, 2],
+          backgroundColor: ['rgba(255,255,255,0.35)', gold, care, 'rgba(255,255,255,0.12)'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { color: white } } }
+      }
+    });
+
+    new Chart(document.getElementById('chartEE'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Drop 4', 'Follow 2', 'Apresentação 1', 'Diagnóstico 1', 'AP 1', 'Win 0'],
+        datasets: [{
+          data: [4, 2, 1, 1, 1, 0.0001],
+          backgroundColor: [danger, care, gold, 'rgba(255,255,255,0.3)', 'rgba(255,255,255,0.18)', safe],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { color: white } } }
+      }
+    });
+
+    new Chart(document.getElementById('chartSaber'), {
+      type: 'bar',
+      data: {
+        labels: ['Drop', 'Diagnóstico', 'Apresentação', 'Follow', 'AP', 'Construção prop.', 'Win'],
+        datasets: [{
+          label: 'Saber',
+          data: [5, 2, 2, 2, 2, 1, 1],
+          backgroundColor: [danger, muted, gold, care, 'rgba(255,255,255,0.3)', 'rgba(255,255,255,0.2)', safe]
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+      }
+    });
+  </script>
+</body>
+</html>
